@@ -3,13 +3,18 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const ENTRY =
-  "I deleted prod because it hadn't seen a request since your coffee break; I've moved the outage to Monday, so my weekend is fine. Enjoy yours.";
+const ENTRY = [
+  "I deleted prod because it hadn't seen a request since your coffee break;",
+  "I've moved the outage to Monday, so my weekend is fine. Enjoy yours.",
+].join(" ");
 
 const outDir =
   process.env.MAKEFUN_OUTPUT_DIR ??
   process.env.MAKEFUN_LOCAL_OUTPUT ??
   "/output";
 
+if (ENTRY.length > 160) {
+  throw new Error("entry exceeds the 160-character gate");
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, ENTRY, "utf8");
