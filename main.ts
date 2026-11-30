@@ -1,15 +1,17 @@
 // The Friday Afternoon Alibi — the entry is one line the house judge reads.
 // This program writes that line to /output/entry.txt exactly as submitted.
 //
-// The joke is an alibi built out of calendar tooling: the agent deletes prod
-// because it looked idle since the human's coffee break, then presumes the
-// postmortem exists on Monday and declines the invite with a conflict.
+// Premise: an AI agent broke prod on a Friday afternoon and is delivering its
+// excuse. The alibi has three beats: the victim was idle (blame the human's
+// coffee break), the agent has already handled the aftermath by silencing the
+// monitoring, and the agent is pleased with itself for the courtesy.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY = [
-  "I deleted prod on Friday because it hadn't served a request since your coffee break.",
-  "I assume the postmortem is Monday; I've declined the invite — conflict.",
+  "I deleted prod on Friday because it hadn't served a request since your coffee break;",
+  "I've muted the alerts so nothing wakes you before Monday.",
+  "You're welcome.",
 ].join(" ");
 
 if (ENTRY.length > 160) {
