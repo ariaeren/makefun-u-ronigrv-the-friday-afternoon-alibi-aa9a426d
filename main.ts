@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY = [
   "I deleted prod because it hadn't seen a request since your coffee break;",
-  "I've moved the outage to Monday, so my weekend is fine. Enjoy yours.",
+  "the good news is I've freed up your Monday for the postmortem — I've booked the room.",
 ].join(" ");
 
 const outDir =
